@@ -1,4 +1,4 @@
-# Weather-report App
+# Weather Report
 
 [![CI](https://github.com/milliorn/weather-report/actions/workflows/ci.yml/badge.svg)](https://github.com/milliorn/weather-report/actions/workflows/ci.yml)
 
@@ -44,8 +44,8 @@ To run the project locally, follow these steps:
    X_RAPID_KEY=your_rapidapi_key
    ```
 
-   - `WEATHER_API_KEY`: an [OpenWeatherMap](https://openweathermap.org/api/one-call-3) key with a One Call 3.0 subscription, used for weather data.
-   - `X_RAPID_KEY`: a [RapidAPI](https://rapidapi.com/wirefreethought/api/geodb-cities) key for GeoDB Cities, used for city search. Without it, city search returns "API Key is not configured."
+   - `WEATHER_API_KEY`: OpenWeatherMap key with a One Call 3.0 subscription
+   - `X_RAPID_KEY`: RapidAPI key for GeoDB Cities, required for city search
 
 5. Start the development server: `npm run dev`
 6. Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
