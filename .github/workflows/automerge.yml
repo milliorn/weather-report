@@ -29,11 +29,8 @@ jobs:
     if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
     env:
       PR_URL: ${{ github.event.pull_request.html_url }}
-      # gh reads its token from this variable. The job-scoped GITHUB_TOKEN
-      # (with the permissions above) is enough to enable auto-merge. Merges
-      # it makes don't trigger other workflows (GitHub's anti-recursion
-      # protection); no workflow here runs on push to main, so nothing is
-      # lost. If one is added (#407 option 2), it needs a token that can.
+      # gh reads its token from this variable. Merges made with GITHUB_TOKEN
+      # don't trigger other workflows; none here run on push to main.
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
