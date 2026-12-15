@@ -1,7 +1,6 @@
-# Weather-report App
+# Weather Report
 
-[![pages-build-deployment](https://github.com/milliorn/Current-Weather/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/milliorn/Current-Weather/actions/workflows/pages/pages-build-deployment)
-[![CodeQL](https://github.com/milliorn/Current-Weather/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/milliorn/Current-Weather/actions/workflows/github-code-scanning/codeql)
+[![CI](https://github.com/milliorn/weather-report/actions/workflows/ci.yml/badge.svg)](https://github.com/milliorn/weather-report/actions/workflows/ci.yml)
 
 This repository contains a weather application built with **Next.js**, **Tailwind CSS**, and **TypeScript**, providing current weather information for user-searched locations. It integrates with the **OpenWeatherMap One Call 3.0 API** to fetch accurate weather data, and uses **GeoDB Cities** for location suggestions.
 
@@ -18,7 +17,7 @@ The interface is clean, responsive, and enriched with dynamic imagery to enhance
 
 ## Live Demo
 
-To see the Current Weather application in action, visit the [live demo](https://current-weather-one.vercel.app/).
+To see the Weather Report application in action, visit the [live demo](https://current-weather-one.vercel.app/).
 
 ## Technologies Used
 
@@ -35,13 +34,21 @@ To see the Current Weather application in action, visit the [live demo](https://
 
 To run the project locally, follow these steps:
 
-1. Clone the repository: `git clone https://github.com/milliorn/Current-Weather.git`
-2. Navigate to the project directory: `cd Current-Weather`
+1. Clone the repository: `git clone https://github.com/milliorn/weather-report.git`
+2. Navigate to the project directory: `cd weather-report`
 3. Install the dependencies: `npm install`
-4. Start the development server: `npm run dev`
-5. Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+4. Create a `.env.local` file in the project root with both API keys:
 
-⚠️ Make sure to create a .env.local file with your WEATHER_API_KEY for the app to function correctly.
+   ```
+   WEATHER_API_KEY=your_openweathermap_key
+   X_RAPID_KEY=your_rapidapi_key
+   ```
+
+   - `WEATHER_API_KEY`: OpenWeatherMap key with a One Call 3.0 subscription
+   - `X_RAPID_KEY`: RapidAPI key for GeoDB Cities, required for city search
+
+5. Start the development server: `npm run dev`
+6. Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
 ## Contributing
 
