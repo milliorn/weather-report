@@ -69,7 +69,6 @@ function handleError(res: NextApiResponse, error: Error): void {
  * @param res - The NextApiResponse object representing the outgoing response.
  * @returns A Promise that resolves to void.
  */
-// eslint-disable-next-line max-statements
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse

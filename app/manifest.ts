@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import { type MetadataRoute } from "next";
 
 const manifest = (): MetadataRoute.Manifest => {

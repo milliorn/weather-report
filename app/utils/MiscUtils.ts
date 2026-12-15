@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-/* eslint-disable no-console */
 "use client";
 
 import {
@@ -182,7 +180,6 @@ const parseWeatherData = (data: CurrentWeatherData) => {
  */
 const parseCity = (city: string): string => {
   const commaIndex = city.indexOf(",");
-  // console.log(`name: ${city}`);
   return commaIndex !== -1 ? city.substring(0, commaIndex) : city;
 };
 
