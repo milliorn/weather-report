@@ -29,16 +29,12 @@ jobs:
     if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
     env:
       PR_URL: ${{ github.event.pull_request.html_url }}
-      # PAT, not GITHUB_TOKEN: a GITHUB_TOKEN-authored merge can't trigger
-      # other workflow runs (GitHub's anti-recursion protection), so any
-      # workflow that should react to the merge (e.g. a push-to-main CI run)
-      # would silently never fire. A PAT-authenticated merge is a normal
-      # event and triggers them. Dependabot rebases its own conflicting PRs,
-      # so no rebase workflow is needed. Needs Contents: read/write in
-      # addition to Pull requests: read/write, or --auto fails with
-      # "Resource not accessible by personal access token
-      # (enablePullRequestAutoMerge)".
-      GITHUB_TOKEN: ${{ secrets.DEPENDABOT_REBASE_PAT }}
+      # gh reads its token from this variable. The job-scoped GITHUB_TOKEN
+      # (with the permissions above) is enough to enable auto-merge. Merges
+      # it makes don't trigger other workflows (GitHub's anti-recursion
+      # protection); no workflow here runs on push to main, so nothing is
+      # lost. If one is added (#407 option 2), it needs a token that can.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Dependabot metadata
