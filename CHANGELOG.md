@@ -16,7 +16,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### 0.1.1 (2026-04-17)
 
-_Backfilled: this release had no `feat` or `fix` commits, so standard-version generated an empty entry._
+_Backfilled: standard-version generated an empty entry because the latest commits had no `feat` or `fix` types. This is the first tagged release, so it contains all history since the initial commit in 2022 (see `git log v0.1.1`). The list below only covers changes from 2026-02-20 onward (#282–#292)._
 
 
 ### Continuous Integration
