@@ -165,7 +165,7 @@ const parseWeatherData = (data: CurrentWeatherData) => {
     temp: Math.floor(data.current.temp),
     timezone: data.timezone,
     uvi: data.current.uvi,
-    visibility: getVisibility(data.current.visibility),
+    visibility: data.current.visibility,
     windDirection: getWindDirection(data.current.wind_deg),
     windGust: getWindGust(data.current.wind_gust),
     windSpeed: Math.floor(data.current.wind_speed)
@@ -181,19 +181,6 @@ const parseWeatherData = (data: CurrentWeatherData) => {
 const parseCity = (city: string): string => {
   const commaIndex = city.indexOf(",");
   return commaIndex !== -1 ? city.substring(0, commaIndex) : city;
-};
-
-/**
- * Calculates the visibility in miles based on the provided visibility in meters.
- * @param visibility - The visibility in meters.
- * @returns The visibility in miles, capped at the maximum visibility defined by MAX_VISIBILITY_MILES.
- */
-const getVisibility = (visibility: number) => {
-  const visibilityMiles = getMiles(visibility);
-
-  return visibilityMiles > WeatherParsing.MAX_VISIBILITY_MILES
-    ? WeatherParsing.MAX_VISIBILITY_MILES
-    : visibilityMiles;
 };
 
 /**
@@ -216,7 +203,6 @@ export {
   formatWeatherData,
   getMiles,
   getMoonPhase,
-  getVisibility,
   mmToInches,
   parseCity,
   parseTime,

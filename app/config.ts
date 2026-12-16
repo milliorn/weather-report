@@ -59,7 +59,7 @@ export const Time = {
 // Contains constants for parsing weather data.
 export const WeatherParsing = {
   DIRECTION_SEGMENTS: 16,
-  MAX_VISIBILITY_MILES: 6.0,
+  MAX_VISIBILITY_METERS: 10_000,
   WIND_DIRECTION_DIVISOR: 22.5
 } as const;
 
