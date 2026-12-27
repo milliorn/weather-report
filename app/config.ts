@@ -22,14 +22,12 @@ export const Conversion = {
 // Contains constants related to the UI and user input.
 export const Display = {
   IMAGE_URL: `url("https://picsum.photos/2560/1440.webp/?blur=1")`,
-  MIN_VALUE_LENGTH: 3,
-  SLICE_END_INDEX: 3
+  MIN_VALUE_LENGTH: 3
 } as const;
 
 /* ─── Domain Thresholds ───────────────────────────── */
 // Contains thresholds for domain-specific logic.
 export const Thresholds = {
-  POPULATION_THRESHOLD: 1000,
   RAIN_PRECISION: 2
 } as const;
 
