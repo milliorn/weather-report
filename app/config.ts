@@ -23,12 +23,14 @@ export const Conversion = {
 export const Display = {
   IMAGE_URL: `url("https://picsum.photos/2560/1440.webp/?blur=1")`,
   MIN_VALUE_LENGTH: 3,
+  MAX_VALUE_LENGTH: 100,
   SLICE_END_INDEX: 3
 } as const;
 
 /* ─── Domain Thresholds ───────────────────────────── */
 // Contains thresholds for domain-specific logic.
 export const Thresholds = {
+  MIN_CITY_POPULATION: 1000,
   POPULATION_THRESHOLD: 1000,
   RAIN_PRECISION: 2
 } as const;
