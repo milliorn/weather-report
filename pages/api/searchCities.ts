@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
+import { Display, Thresholds } from "../../app/config";
 import {
   GEO_API_URL,
   HTTP_INTERNAL_SERVER_ERROR,
@@ -73,10 +74,16 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ): Promise<void> {
-  const { query } = req.query as { query: string };
+  const { query } = req.query;
+  const namePrefix = typeof query === "string" ? query.trim() : "";
 
-  // Construct the API URL with the limit parameter
-  const apiUrl = `${GEO_API_URL}/cities?minPopulation=1000&sort=-population&namePrefix=${query}`;
+  if (
+    namePrefix.length < Display.MIN_VALUE_LENGTH ||
+    namePrefix.length > Display.MAX_VALUE_LENGTH
+  ) {
+    res.status(400).json({ error: "Invalid city search query." });
+    return;
+  }
 
   if (!API_KEY) {
     console.error("Missing API Key for X-RapidAPI");
@@ -85,6 +92,13 @@ export default async function handler(
       .json({ error: "API Key is not configured." });
     return;
   }
+
+  const params = new URLSearchParams({
+    minPopulation: String(Thresholds.MIN_CITY_POPULATION),
+    sort: "-population",
+    namePrefix
+  });
+  const apiUrl = `${GEO_API_URL}/cities?${params}`;
 
   try {
     const data = await fetchCityData({

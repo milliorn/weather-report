@@ -203,7 +203,9 @@ const getVisibility = (visibility: number) => {
  * @throws An error if the HTTP request fails.
  */
 const fetchCities = async (inputTrimmed: string) => {
-  const response = await fetch(`/api/searchCities?query=${inputTrimmed}`);
+  const response = await fetch(
+    `/api/searchCities?query=${encodeURIComponent(inputTrimmed)}`
+  );
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
