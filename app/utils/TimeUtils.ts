@@ -1,16 +1,13 @@
 "use client";
 
-import { format } from "date-fns";
 import { Time } from "../config";
 
 /**
- * Parses the given time value and returns a formatted date string based on the provided locale and timezone.
+ * Formats a clock time in the requested locale and time zone.
  * @param {number} time - The time value to parse (in seconds).
  * @param {string} locale - The locale to use for formatting the date string.
  * @param {string} timezone - The timezone to use for formatting the date string.
- * @returns {string} The formatted date string.
- * @example
- * parseTime(1620000000, "en-US", "America/New_York"); // "5/3/2021, 12:00:00 AM"
+ * @returns {string} The formatted time, without the date.
  */
 const parseTime = (time: number, locale: string, timezone: string): string => {
   // Validate that time is a finite number.
@@ -27,23 +24,24 @@ const parseTime = (time: number, locale: string, timezone: string): string => {
     return "Invalid time";
   }
 
-  // Format the date and return the time portion
-  const parts = dateTime
-    .toLocaleString(locale, { timeZone: timezone })
-    .split(",");
-  return parts.length > 1 ? parts.pop()!.trim() : parts[0];
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: timezone,
+    timeStyle: "medium"
+  }).format(dateTime);
 };
 
-/**
- * Formats a timestamp into a string representation.
- * @param timestamp - The timestamp to format.
- * @returns The formatted string representation of the timestamp.
- */
-const formatDate = (timestamp: number) => {
-  return format(
-    new Date(timestamp * Time.MILLISECONDS_PER_SECOND),
-    "p 'on' PPP"
-  );
+/** Format an alert timestamp in the city's time zone. */
+const formatDate = (timestamp: number, timezone: string): string => {
+  const date = new Date(timestamp * Time.MILLISECONDS_PER_SECOND);
+  const time = date.toLocaleTimeString("en-US", {
+    timeZone: timezone,
+    timeStyle: "short"
+  });
+  const day = date.toLocaleDateString("en-US", {
+    timeZone: timezone,
+    dateStyle: "long"
+  });
+  return `${time} on ${day}`;
 };
 
 export { formatDate, parseTime };

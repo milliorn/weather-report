@@ -2,10 +2,10 @@
 
 import {
   Conversion,
-  Display,
   MoonPhases,
   Percent,
   Thresholds,
+  Time,
   WeatherParsing
 } from "../config";
 import { CurrentWeatherData } from "../models/componentProps";
@@ -65,26 +65,14 @@ const toCelsius = (num: number): number =>
     (num - Conversion.FAHRENHEIT_BASE) * Conversion.FAHRENHEIT_TO_CELSIUS
   );
 
-/**
- * Returns the day of the week for a given item.
- * @param {Object} item - The item object containing the dt property.
- * @returns {string} The day of the week.
- * @example
- * dayOfWeek({ dt: 1620000000 }); // "Mon"
- * dayOfWeek({ dt: 1620086400 }); // "Tue"
- * dayOfWeek({ dt: 1620172800 }); // "Wed"
- * dayOfWeek({ dt: 1620259200 }); // "Thu"
- * dayOfWeek({ dt: 1620345600 }); // "Fri"
- * dayOfWeek({ dt: 1620432000 }); // "Sat"
- * dayOfWeek({ dt: 1620518400 }); // "Sun"
- */
-const dayOfWeek = (item: { dt: number }): string =>
-  new Date(item.dt * Thresholds.POPULATION_THRESHOLD)
-    .toString()
-    .split(" ")
-    .slice(0, Display.SLICE_END_INDEX)
-    .join(" ")
-    .trim();
+/** Format the forecast day in the city's time zone. */
+const dayOfWeek = (item: { dt: number }, timezone: string): string =>
+  new Intl.DateTimeFormat("en-US", {
+    timeZone: timezone,
+    weekday: "short",
+    month: "short",
+    day: "numeric"
+  }).format(item.dt * Time.MILLISECONDS_PER_SECOND);
 
 /**
  * Formats the weather data for a given item.
