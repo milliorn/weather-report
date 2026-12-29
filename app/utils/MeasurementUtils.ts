@@ -17,12 +17,14 @@ const getMiles = (meters: number): number =>
  */
 const mmToInches = (data: number): number => data / Conversion.MM_TO_INCHES;
 
+const vaporPressureOffset = 243.12;
+
 /**
  * Returns the saturation vapor pressure in hPa at temperature t (Celsius)
  */
 const saturationVaporPressure = (t: number): number => {
   // Tetens formula, valid for 0 < t < 50 C
-  return 6.112 * Math.exp((17.62 * t) / (243.12 + t));
+  return 6.112 * Math.exp((17.62 * t) / (vaporPressureOffset + t));
 };
 
 /**
@@ -30,7 +32,7 @@ const saturationVaporPressure = (t: number): number => {
  * @param temperature - The temperature in Celsius.
  * @param relativeHumidity - The relative humidity in %.
  * @param pressure - The atmospheric pressure in hPa.
- * @returns The wet bulb temperature in Celsius.
+ * @returns The wet bulb temperature in Celsius, or NaN if bisection fails.
  */
 const wetBulbTemperatureCelsius = (
   temperature: number,
@@ -43,17 +45,20 @@ const wetBulbTemperatureCelsius = (
   // Psychrometric constant (hPa/C)
   const gamma = 0.00066 * pressure;
 
-  // Iterative search for wet bulb temperature
-  let twb = temperature; // initial guess: dry bulb temp
-  let diff = 1;
-  let count = 0;
-  while (Math.abs(diff) > 0.01 && count < 100) {
-    const es_twb = saturationVaporPressure(twb);
-    diff = es_twb - gamma * (temperature - twb) - e;
-    twb = twb - diff / 10; // Convergence step
-    count++;
+  // The residual increases from negative just above the formula's pole
+  // to nonnegative at the dry bulb. Only evaluate inside that interval.
+  let low = -vaporPressureOffset;
+  let high = temperature;
+  for (let i = 0; i < 64; i++) {
+    const mid = low + (high - low) / 2;
+    const residual =
+      saturationVaporPressure(mid) - gamma * (temperature - mid) - e;
+    if (!Number.isFinite(residual)) return NaN;
+    if (residual === 0 || high - low < 1e-7) return mid;
+    if (residual > 0) high = mid;
+    else low = mid;
   }
-  return twb;
+  return NaN;
 };
 
 /**
@@ -61,19 +66,32 @@ const wetBulbTemperatureCelsius = (
  * @param temperature - The temperature in Fahrenheit.
  * @param relativeHumidity - The relative humidity as a percentage.
  * @param pressure - The atmospheric pressure in hPa.
- * @returns The wet bulb temperature in Fahrenheit.
+ * @returns The wet bulb temperature in Fahrenheit, or NaN for invalid inputs or non-convergence.
  */
 const calculateWetBulbTemperature = (
   temperature: number,
   relativeHumidity: number,
   pressure: number
 ): number => {
+  if (
+    !Number.isFinite(temperature) ||
+    !Number.isFinite(relativeHumidity) ||
+    relativeHumidity < 0 ||
+    relativeHumidity > 100 ||
+    !Number.isFinite(pressure) ||
+    pressure <= 0
+  ) {
+    return NaN;
+  }
+
   // Convert input temperature from Fahrenheit to Celsius
   const temperatureCelsius =
     (temperature - WetBulb.FREEZING_POINT_F) *
     Conversion.CELSIUS_CONVERSION_FACTOR;
 
-  // Calculate wet bulb temperature in Celsius (with pressure!)
+  if (temperatureCelsius <= -vaporPressureOffset) return NaN;
+  if (relativeHumidity === 100) return temperature;
+
   const wetBulbTemperatureC = wetBulbTemperatureCelsius(
     temperatureCelsius,
     relativeHumidity,
