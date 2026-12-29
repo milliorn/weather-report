@@ -1,7 +1,7 @@
 "use client";
 
 import { WarningsProps } from "../models/componentProps";
-import { processAlerts } from "../utils/AlertUtils";
+import { generateAlertKey, processAlerts } from "../utils/AlertUtils";
 import { formatDate } from "../utils/TimeUtils";
 
 /**
@@ -24,8 +24,8 @@ const Warnings = ({ alert }: WarningsProps): JSX.Element | null => {
 
   return (
     <div className="py-4">
-      {uniqueAlerts.map((weather, index) => (
-        <div key={index} className="alert-message">
+      {uniqueAlerts.map((weather) => (
+        <div key={generateAlertKey(weather)} className="alert-message">
           <p className="py-4 uppercase text-2xl">
             Warning: <span className="capitalize">{weather.tags[0]}</span>
           </p>
