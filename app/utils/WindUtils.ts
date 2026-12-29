@@ -3,11 +3,12 @@
 import { Conversion, WeatherParsing } from "../config";
 
 /**
- * Returns the wind direction based on the given angle.
+ * Returns the standard 16-point compass direction for the given angle.
  * @param {number} direction - The wind direction angle in degrees.
  * @returns {string} - The wind direction as a string.
  * @example
  * getWindDirection(0); // "N"
+ * getWindDirection(22.5); // "NNE"
  * getWindDirection(45); // "NE"
  * getWindDirection(90); // "E"
  * getWindDirection(135); // "SE"
@@ -20,21 +21,21 @@ import { Conversion, WeatherParsing } from "../config";
 const getWindDirection = (direction: number): string =>
   [
     "N",
-    "N/NE",
-    "N/E",
-    "E/NE",
+    "NNE",
+    "NE",
+    "ENE",
     "E",
-    "E/SE",
+    "ESE",
     "SE",
-    "S/SE",
+    "SSE",
     "S",
-    "S/SW",
+    "SSW",
     "SW",
-    "W/SW",
+    "WSW",
     "W",
-    "W/NW",
+    "WNW",
     "NW",
-    "N/NW"
+    "NNW"
   ][
     Math.round(direction / WeatherParsing.WIND_DIRECTION_DIVISOR) %
       WeatherParsing.DIRECTION_SEGMENTS
