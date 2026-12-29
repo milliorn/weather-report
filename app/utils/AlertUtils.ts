@@ -9,9 +9,13 @@ import { Alert } from "../models/weatherTypes";
  * @returns The generated key.
  */
 const generateAlertKey = (alert: Alert): string => {
-  return `${alert.sender_name}_${alert.start}_${alert.end}_${alert.tags.join(
-    "_"
-  )}`;
+  return JSON.stringify([
+    alert.sender_name,
+    alert.start,
+    alert.end,
+    alert.tags,
+    alert.description
+  ]);
 };
 
 /**
