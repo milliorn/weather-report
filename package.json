@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "format": "prettier --write 'app/**/*.{js,jsx,ts,tsx,json,css,md}'"
+    "format": "prettier --write \"{app,pages,lib}/**/*.{js,jsx,ts,tsx,json,css,md}\""
   },
   "dependencies": {
     "date-fns": "^3.6.0",
