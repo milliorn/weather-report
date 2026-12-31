@@ -38,6 +38,7 @@ type BuildPanelProps = {
 
 type WarningsProps = {
   alert: Alert[];
+  timezone: string;
 };
 
 type CurrentWeatherProps = {

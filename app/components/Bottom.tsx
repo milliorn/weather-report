@@ -121,8 +121,7 @@ const Bottom = (props: BottomProps): JSX.Element => {
             </div>
           );
         })}
-        {/* Render Warnings component with the provided alert prop */}
-        <Warnings alert={alert} />
+        <Warnings alert={alert} timezone={timezone} />
       </div>
     </div>
   );
