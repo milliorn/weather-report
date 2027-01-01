@@ -2,7 +2,10 @@
 
 import { BottomProps } from "../models/componentProps";
 import { WeatherDetail } from "../models/weatherTypes";
-import { calculateWetBulbTemperature } from "../utils/MeasurementUtils";
+import {
+  calculateWetBulbTemperature,
+  formatVisibility
+} from "../utils/MeasurementUtils";
 import { toCelsius } from "../utils/MiscUtils";
 import { toKph } from "../utils/WindUtils";
 import Warnings from "./Warnings";
@@ -18,7 +21,7 @@ import Warnings from "./Warnings";
  * @param {number} props.lon - The longitude.
  * @param {number} props.temp - The temperature.
  * @param {number} props.uvi - The UV index.
- * @param {number} props.visibility - The visibility distance.
+ * @param {number} props.visibility - The visibility distance in meters.
  * @param {number} props.windSpeed - The wind speed.
  * @param {number} props.wind_gust - The wind gust speed.
  * @param {string} props.alert - The weather alert.
@@ -88,7 +91,7 @@ const Bottom = (props: BottomProps): JSX.Element => {
     { id: "Clouds", result: clouds + "%" },
     {
       id: "Visibility",
-      result: toKph(visibility) + " km | " + Math.floor(visibility) + " mi"
+      result: formatVisibility(visibility)
     },
     { id: "Moon", result: moonPhase },
     {

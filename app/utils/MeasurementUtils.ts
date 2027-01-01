@@ -1,6 +1,6 @@
 "use client";
 
-import { Conversion, WetBulb } from "../config";
+import { Conversion, WeatherParsing, WetBulb } from "../config";
 
 /**
  * Converts meters to miles.
@@ -9,6 +9,19 @@ import { Conversion, WetBulb } from "../config";
  */
 const getMiles = (meters: number): number =>
   meters * Conversion.MILES_CONVERSION_FACTOR;
+
+/**
+ * Formats visibility in distance units. A capped API reading is a lower bound.
+ */
+const formatVisibility = (meters: number): string => {
+  const maxMeters = WeatherParsing.MAX_VISIBILITY_METERS;
+  const cappedMeters = Math.min(meters, maxMeters);
+  const suffix = meters >= maxMeters ? "+" : "";
+  const km = Math.floor(cappedMeters / 1000);
+  const miles = Math.floor(getMiles(cappedMeters));
+
+  return `${km}${suffix} km | ${miles}${suffix} mi`;
+};
 
 /**
  * Converts millimeters to inches.
@@ -90,4 +103,4 @@ const calculateWetBulbTemperature = (
   return wetBulbTemperatureF;
 };
 
-export { getMiles, mmToInches, calculateWetBulbTemperature };
+export { getMiles, mmToInches, calculateWetBulbTemperature, formatVisibility };
