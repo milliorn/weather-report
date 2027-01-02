@@ -1,7 +1,5 @@
-"use client";
-
-import { GroupBase } from "react-select";
-import { Response } from "react-select-async-paginate";
+import type { GroupBase } from "react-select";
+import type { Response } from "react-select-async-paginate";
 
 type CityOptions = {
   label: string;

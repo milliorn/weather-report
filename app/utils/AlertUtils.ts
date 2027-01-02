@@ -1,6 +1,4 @@
-"use client";
-
-import { Alert } from "../models/weatherTypes";
+import type { Alert } from "../models/weatherTypes";
 
 /**
  * Generates a unique key for an alert.
