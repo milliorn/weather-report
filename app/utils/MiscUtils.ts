@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Conversion,
   Display,
@@ -8,8 +6,8 @@ import {
   Thresholds,
   WeatherParsing
 } from "../config";
-import { CurrentWeatherData } from "../models/componentProps";
-import { WeatherItem } from "../models/weatherTypes";
+import type { CurrentWeatherData } from "../models/componentProps";
+import type { WeatherItem } from "../models/weatherTypes";
 import { getMiles, mmToInches } from "./MeasurementUtils";
 import { parseTime } from "./TimeUtils";
 import { getWindDirection, getWindGust, toKph } from "./WindUtils";

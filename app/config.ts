@@ -1,5 +1,3 @@
-"use client";
-
 /* ─── API Constants ─────────────────────────────── */
 // Contains endpoints and API-specific settings.
 export const API = {

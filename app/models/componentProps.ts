@@ -1,7 +1,5 @@
-"use client";
-
-import { SearchData } from "./apiTypes";
-import { Alert, WeatherItem } from "./weatherTypes";
+import type { SearchData } from "./apiTypes";
+import type { Alert, WeatherItem } from "./weatherTypes";
 
 type BottomProps = {
   alert: Alert[];
