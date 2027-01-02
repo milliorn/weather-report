@@ -1,5 +1,6 @@
 "use client";
 
+import { Conversion } from "../config";
 import { BottomProps } from "../models/componentProps";
 import { WeatherDetail } from "../models/weatherTypes";
 import { calculateWetBulbTemperature } from "../utils/MeasurementUtils";
@@ -51,14 +52,13 @@ const Bottom = (props: BottomProps): JSX.Element => {
     wind_gust
   } = props;
 
-  // Calculate wet bulb temperature (both Celsius and Fahrenheit)
-  const wetBulbTemperature =
-    Math.floor(
-      toCelsius(calculateWetBulbTemperature(temp, humidity, pressure))
-    ) +
-    "°C | " +
-    Math.floor(calculateWetBulbTemperature(temp, humidity, pressure)) +
-    "°F";
+  const wetBulbF = calculateWetBulbTemperature(temp, humidity, pressure);
+  const wetBulbC =
+    (wetBulbF - Conversion.FAHRENHEIT_BASE) *
+    Conversion.CELSIUS_CONVERSION_FACTOR;
+  const wetBulbTemperature = Number.isFinite(wetBulbF)
+    ? `${Math.floor(wetBulbC)}°C | ${Math.floor(wetBulbF)}°F`
+    : "—";
 
   /**
    * Data array containing weather information.
