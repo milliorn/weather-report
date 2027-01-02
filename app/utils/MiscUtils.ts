@@ -109,7 +109,7 @@ const formatWeatherData = (item: WeatherItem, timezone: string) => {
           ? `${item.rain}mm | ${mmToInches(item.rain).toFixed(
               Thresholds.RAIN_PRECISION
             )}in`
-          : "0.00"
+          : "0.00mm | 0.00in"
     },
     { id: "UV Index", result: item.uvi },
     { id: "Moon", result: getMoonPhase(item.moon_phase) },
