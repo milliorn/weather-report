@@ -66,12 +66,5 @@ export const WeatherParsing = {
 /* ─── Wet Bulb Temperature Constants ──────────────── */
 // Contains constants used for wet bulb temperature calculations.
 export const WetBulb = {
-  ES_CONSTANT: 1.676331,
-  FREEZING_POINT_F: 32,
-  RH_ADDITION_CONSTANT: 8.313659,
-  RH_CONSTANT: 0.023101,
-  RH_CONVERSION_FACTOR: 0.00391838,
-  RH_EXPONENT: 1.5,
-  RH_MULTIPLY_CONSTANT: 0.151977,
-  RH_SUBTRACTION_CONSTANT: 4.686035
+  FREEZING_POINT_F: 32
 } as const;
